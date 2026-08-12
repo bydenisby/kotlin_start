@@ -47,7 +47,7 @@ java {
 
 application {
     // Define the main class for the application.
-    mainClass = "org.example.DemoApplicationKt"
+    mainClass = "com.example.demo.DemoApplicationKt"
 }
 
 tasks.named<Test>("test") {
