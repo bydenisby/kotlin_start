@@ -1,0 +1,24 @@
+databaseChangeLog:
+
+  - changeSet:
+      id: 1
+      author: denis
+
+      changes:
+
+        - createTable:
+            tableName: hello
+
+            columns:
+
+              - column:
+                  name: id
+                  type: BIGINT
+
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+
+              - column:
+                  name: message
+                  type: VARCHAR(255)
