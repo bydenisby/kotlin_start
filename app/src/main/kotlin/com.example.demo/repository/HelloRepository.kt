@@ -1,17 +1,8 @@
 package com.example.demo.repository
 
-import com.example.demo.dto.HelloDto
-import org.springframework.jdbc.core.JdbcTemplate
-import org.springframework.stereotype.Repository
+import com.example.demo.entity.HelloEntity
+import org.springframework.data.jpa.repository.JpaRepository
 
-@Repository
-class HelloRepository(
-    private val jdbcTemplate: JdbcTemplate,
-) {
-    fun findFirst(): HelloDto =
-        jdbcTemplate.queryForObject(
-            "SELECT id, message FROM hello LIMIT 1",
-            { rs, _ -> HelloDto(rs.getLong("id"), rs.getString("message")) },
-        )
-            ?: throw RuntimeException("No hello found")
+interface HelloRepository : JpaRepository<HelloEntity, Long> {
+    fun findFirstByOrderByIdAsc(): HelloEntity
 }
