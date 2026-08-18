@@ -61,6 +61,12 @@ application {
 tasks.named<Test>("test") {
     // Use JUnit Platform for unit tests.
     useJUnitPlatform()
+
+    if (project.hasProperty("debugTest")) {
+        jvmArgs("-agentlib:jdwp=transport=dt_socket,server=y,suspend=y,address=*:5005")
+        // Force a fresh run so the debug agent always attaches, bypassing UP-TO-DATE.
+        outputs.upToDateWhen { false }
+    }
 }
 
 tasks.register("lint") {

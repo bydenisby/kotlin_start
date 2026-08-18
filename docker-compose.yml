@@ -39,6 +39,7 @@ services:
       "
     ports:
       - "8090:8080"
+      - "5005:5005"
     volumes:
       - ./:/workspace
       - gradle-cache:/root/.gradle
